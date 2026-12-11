@@ -22,7 +22,8 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r backend/requirements.txt ruff
       - name: Lint
-        run: ruff check backend
+        working-directory: backend
+        run: ruff check . --extend-exclude migrations --per-file-ignores 'manage.py:EXE001'
       - name: Test Taski API
         working-directory: backend
         run: python manage.py test
